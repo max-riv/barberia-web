@@ -65,7 +65,19 @@ src/types/        tipos generados de la base de datos
 supabase/         migraciones y seed
 tests/unit/       Vitest
 tests/e2e/        Playwright
+docs/             plan, operación y auditorías QA
+scripts/          utilidades de verificación (smoke de BD, auditoría RLS)
+
+.agents/skills/   skills de agentes (propias y las instaladas con `npx skills add`)
+.opencode/agents/ agentes del proyecto (backend, frontend, qa)
+opencode.json     configuración de OpenCode (MCP de Supabase, solo lectura)
+skills-lock.json  bloqueo de las skills instaladas con `npx skills add`
 ```
+
+Las skills del proyecto viven todas en `.agents/skills/`. Las de `supabase`
+y `supabase-postgres-best-practices` se instalan con `npx skills add
+supabase/agent-skills` y se actualizan con `skills-lock.json`; las demás son
+propias del proyecto y se editan a mano.
 
 ## Flujo de trabajo
 
