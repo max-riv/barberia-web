@@ -1,7 +1,7 @@
 import {
   addDays,
   formatLongDate,
-  formatSlotTime,
+  formatSlotTimeAmPm,
   localDateOf,
   normalizeCostaRicaPhone,
   todayInBusinessTimezone,
@@ -42,8 +42,8 @@ export type AppointmentMessageInput = {
 
 /**
  * Mensaje prellenado para confirmar la cita por WhatsApp:
- * `Hola Chata, reservé un corte para el jueves 26 de noviembre a las 10:00 a
- * nombre de Ana. ¿Me lo confirmas?`
+ * `Hola Chata, reservé un corte para el jueves 26 de noviembre a las 10:00
+ * a.m. a nombre de Ana. ¿Me lo confirmas?`
  *
  * Si la cita es hoy o mañana usa "hoy"/"mañana" en vez de la fecha larga.
  */
@@ -63,7 +63,7 @@ export function buildAppointmentMessage({
         ? "mañana"
         : `el ${formatLongDate(date)}`;
 
-  const time = formatSlotTime(startsAt);
+  const time = formatSlotTimeAmPm(startsAt);
 
   return `Hola ${businessContactName}, reservé un corte para ${day} a las ${time} a nombre de ${customerName}. ¿Me lo confirmas?`;
 }

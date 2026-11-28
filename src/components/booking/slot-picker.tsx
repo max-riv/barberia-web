@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import {
   bookingHref,
-  formatSlotTime,
+  formatSlotTimeAmPm,
   groupSlots,
   type BookingSlot,
 } from "@/lib/booking";
@@ -43,7 +43,7 @@ function SlotGroup({
                     : "border-line bg-panel text-ink active:border-copper active:text-copper",
                 ].join(" ")}
               >
-                {formatSlotTime(slot.start)}
+                {formatSlotTimeAmPm(slot.start)}
               </Link>
             </li>
           );

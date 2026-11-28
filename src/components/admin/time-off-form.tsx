@@ -12,7 +12,7 @@ import {
 } from "@/components/admin/admin-shared";
 import { HALF_HOUR_OPTIONS } from "@/components/admin/time-options";
 import { initialAdminTimeOffState } from "@/lib/admin-state";
-import { formatPhoneForDisplay, formatSlotTime } from "@/lib/booking";
+import { formatPhoneForDisplay, formatSlotTimeAmPm } from "@/lib/booking";
 
 /**
  * Formulario de nuevo bloqueo. Si hay citas confirmadas dentro del rango, la
@@ -54,8 +54,8 @@ export function TimeOffForm({ today }: { today: string }) {
           <ul className="mt-2 list-disc space-y-1 pl-4">
             {state.conflicts.map((conflict) => (
               <li key={conflict.startsAt}>
-                {conflict.customerName}, {formatSlotTime(conflict.startsAt)} a{" "}
-                {formatSlotTime(conflict.endsAt)},{" "}
+                {conflict.customerName}, {formatSlotTimeAmPm(conflict.startsAt)}{" "}
+                a {formatSlotTimeAmPm(conflict.endsAt)},{" "}
                 {formatPhoneForDisplay(conflict.customerPhone)}
               </li>
             ))}
@@ -112,8 +112,8 @@ export function TimeOffForm({ today }: { today: string }) {
           >
             <option value="">—</option>
             {HALF_HOUR_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
+              <option key={option.value} value={option.value}>
+                {option.label}
               </option>
             ))}
           </select>
@@ -136,8 +136,8 @@ export function TimeOffForm({ today }: { today: string }) {
           >
             <option value="">—</option>
             {HALF_HOUR_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
+              <option key={option.value} value={option.value}>
+                {option.label}
               </option>
             ))}
             <option value="24:00">Fin del día</option>

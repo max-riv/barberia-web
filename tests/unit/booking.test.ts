@@ -101,7 +101,7 @@ describe("horas", () => {
         start: "2026-11-19T14:30:00+00:00",
         end: "2026-11-19T15:00:00+00:00",
       }),
-    ).toBe("08:30 a 09:00");
+    ).toBe("8:30 a.m. a 9:00 a.m.");
   });
 
   it("separa mañana y tarde", () => {
@@ -195,7 +195,9 @@ describe("horario del negocio", () => {
     ]);
 
     expect(summary.days).toBe("lunes y domingo");
-    expect(summary.hours).toBe("08:00 a 12:00 y 13:00 a 18:00");
+    expect(summary.hours).toBe(
+      "8:00 a.m. a 12:00 p.m. y 1:00 p.m. a 6:00 p.m.",
+    );
   });
 
   it("avisa cuando no hay horario", () => {

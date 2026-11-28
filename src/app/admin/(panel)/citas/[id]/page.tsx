@@ -14,7 +14,7 @@ import { loadAdminAppointment } from "@/lib/admin-data";
 import {
   formatPhoneForDisplay,
   formatPrice,
-  formatSlotTime,
+  formatSlotTimeAmPm,
 } from "@/lib/booking";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -44,7 +44,7 @@ export default async function CitasDetallePage({
 
   // Mensaje propio del barbero, en español: es para la conversación del
   // barbero con el cliente, no el aviso de confirmación del cliente.
-  const whatsappMessage = `Hola, estoy mirando mi cita a las ${formatSlotTime(appointment.startsAt)}. ¿Me lo puedes confirmar?`;
+  const whatsappMessage = `Hola, estoy mirando mi cita a las ${formatSlotTimeAmPm(appointment.startsAt)}. ¿Me lo puedes confirmar?`;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">

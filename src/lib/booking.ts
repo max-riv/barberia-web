@@ -174,9 +174,29 @@ export function formatSlotTime(iso: string): string {
   return SLOT_TIME_FORMATTER.format(new Date(iso));
 }
 
-/** ISO en UTC → `08:30 a 09:00`. */
+/** Hora de la base de datos (`HH:MM` o `HH:MM:SS`) → `8:00 a.m.`. */
+export function formatWorkingHourTime(time: string): string {
+  const [rawHour, minutes] = time.split(":");
+  const hour = Number(rawHour);
+  const displayHour = hour % 12 === 0 ? 12 : hour % 12;
+  const meridiem = hour < 12 ? "a.m." : "p.m.";
+
+  return `${displayHour}:${minutes} ${meridiem}`;
+}
+
+/** ISO en UTC → `8:30 a.m.` en hora de Costa Rica. */
+export function formatSlotTimeAmPm(iso: string): string {
+  return formatWorkingHourTime(formatSlotTime(iso));
+}
+
+/** Rango de un espacio → `8:30 a.m. a 9:00 a.m.`. */
+export function formatSlotRangeAmPm(slot: BookingSlot): string {
+  return `${formatSlotTimeAmPm(slot.start)} a ${formatSlotTimeAmPm(slot.end)}`;
+}
+
+/** Rango de un espacio en formato de presentación de 12 horas. */
 export function formatSlotRange(slot: BookingSlot): string {
-  return `${formatSlotTime(slot.start)} a ${formatSlotTime(slot.end)}`;
+  return formatSlotRangeAmPm(slot);
 }
 
 /** Hora local de Costa Rica `"HH:MM"` (00:00 a 23:59). */
@@ -267,11 +287,6 @@ function joinWithY(parts: readonly string[]): string {
   return `${parts.slice(0, -1).join(", ")} y ${parts[parts.length - 1]}`;
 }
 
-/** `08:00:00` → `08:00`. */
-function shortTime(value: string): string {
-  return value.slice(0, 5);
-}
-
 /** Resume los tramos de `working_hours` para mostrarlos en la portada. */
 export function describeSchedule(rows: readonly ScheduleRow[]): {
   days: string;
@@ -290,11 +305,18 @@ export function describeSchedule(rows: readonly ScheduleRow[]): {
 
   const tramos = new Map<string, string>();
   for (const row of rows) {
-    const label = `${shortTime(row.startTime)} a ${shortTime(row.endTime)}`;
-    tramos.set(label, label);
+    const key = `${row.startTime} a ${row.endTime}`;
+    const label = `${formatWorkingHourTime(
+      row.startTime,
+    )} a ${formatWorkingHourTime(row.endTime)}`;
+    tramos.set(key, label);
   }
 
-  const hours = joinWithY([...tramos.keys()].sort());
+  const hours = joinWithY(
+    [...tramos.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([, label]) => label),
+  );
 
   return { days, hours };
 }

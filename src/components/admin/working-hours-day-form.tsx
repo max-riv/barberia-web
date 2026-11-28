@@ -84,8 +84,8 @@ export function WorkingHoursDayForm({
               >
                 <option value="">—</option>
                 {HALF_HOUR_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </select>
@@ -107,8 +107,8 @@ export function WorkingHoursDayForm({
               >
                 <option value="">—</option>
                 {HALF_HOUR_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </select>

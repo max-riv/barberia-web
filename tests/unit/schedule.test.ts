@@ -252,6 +252,6 @@ describe("formatTimeOffRange", () => {
     expect(label).toContain("jueves");
     expect(label).toContain("26");
     expect(label).toContain("noviembre");
-    expect(label).toContain("08:00 a 12:30");
+    expect(label).toContain("8:00 a.m. a 12:30 p.m.");
   });
 });
