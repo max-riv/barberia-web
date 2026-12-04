@@ -18,15 +18,26 @@ export function SiteHeader({ businessName }: { businessName: string }) {
             width={180}
             height={76}
             priority
-            className="h-14 w-auto max-w-36 object-contain sm:h-16 sm:max-w-44"
+            className="h-14 w-auto max-w-28 object-contain sm:h-16 sm:max-w-44"
           />
         </Link>
-        <Link
-          href="/reservar"
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-copper px-4 text-sm font-bold text-sand transition-colors active:bg-copper-dark sm:px-5"
+        <nav
+          className="flex shrink-0 items-center gap-2 sm:gap-3"
+          aria-label="Principal"
         >
-          Reservar cita
-        </Link>
+          <Link
+            href="/cortes"
+            className="inline-flex min-h-12 items-center rounded-md px-1 text-sm font-semibold text-ink transition-colors active:text-copper"
+          >
+            Cortes
+          </Link>
+          <Link
+            href="/reservar"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-copper px-4 text-sm font-bold text-sand transition-colors active:bg-copper-dark sm:px-5"
+          >
+            Reservar cita
+          </Link>
+        </nav>
       </div>
     </header>
   );

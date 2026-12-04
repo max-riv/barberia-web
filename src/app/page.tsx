@@ -8,6 +8,7 @@ import {
   formatPrice,
 } from "@/lib/booking";
 import { BUSINESS_FALLBACK } from "@/lib/business";
+import { getFeaturedHaircuts } from "@/lib/gallery";
 import { loadBusinessContext } from "@/lib/booking-data";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -25,6 +26,7 @@ export default async function Home() {
     context?.business.whatsappPhone ?? BUSINESS_FALLBACK.whatsappPhone;
   const whatsappLink = buildWhatsAppLink({ phone: whatsappPhone });
   const schedule = context ? describeSchedule(context.schedule) : null;
+  const featured = getFeaturedHaircuts(6);
 
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
@@ -274,6 +276,59 @@ export default async function Home() {
                 sigue siendo el plan.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className={`${SECTION_PADDING} border-t border-line/70`}>
+          <div className="mx-auto w-full max-w-6xl">
+            <p className="eyebrow">Galería</p>
+            <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="max-w-xl text-4xl leading-none uppercase sm:text-5xl">
+                Cortes recientes
+              </h2>
+              <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
+                Un adelanto del trabajo en la silla.
+              </p>
+            </div>
+
+            {featured.length > 0 ? (
+              <>
+                <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {featured.slice(0, 3).map((haircut) => (
+                    <li
+                      key={haircut.src}
+                      className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-panel"
+                    >
+                      <Image
+                        src={haircut.src}
+                        alt={haircut.title}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        className="object-cover"
+                      />
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/cortes"
+                  className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-copper/70 px-5 text-sm font-bold text-copper transition-colors active:bg-copper active:text-sand"
+                >
+                  Ver todos los cortes
+                </Link>
+              </>
+            ) : (
+              <div className="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-surface/45 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm leading-relaxed text-ink-soft">
+                  Pronto publicaremos los cortes.
+                </p>
+                <Link
+                  href="/cortes"
+                  className="inline-flex min-h-12 shrink-0 items-center rounded-lg border border-copper/70 px-5 text-sm font-bold text-copper transition-colors active:bg-copper active:text-sand"
+                >
+                  Ver apartado de cortes
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 
