@@ -68,6 +68,12 @@ export default async function Home() {
                 >
                   Ver horarios disponibles
                 </Link>
+                <Link
+                  href="/cortes"
+                  className="inline-flex min-h-14 items-center justify-center rounded-lg border border-copper/70 bg-black/25 px-6 text-center text-sm font-bold text-copper backdrop-blur-sm transition-colors active:bg-copper active:text-sand"
+                >
+                  Ver cortes
+                </Link>
                 <a
                   href="#el-local"
                   className="inline-flex min-h-14 items-center justify-center rounded-lg border border-white/35 bg-black/25 px-6 text-center text-sm font-semibold text-ink backdrop-blur-sm transition-colors active:bg-black/50"
